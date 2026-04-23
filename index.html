@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Personnel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="entete">
+    <div class="entete__texte">
+      <h1>Budget Personnel</h1>
+      <p class="entete__sous-titre">Gérez vos finances simplement</p>
+    </div>
+    <div class="entete__monnaie">
+      <label for="select-monnaie" class="entete__monnaie-label">Monnaie</label>
+      <select id="select-monnaie">
+        <option value="eur">Euro (€)</option>
+        <option value="cad">Dollar canadien (CA$)</option>
+        <option value="usd">Dollar américain (US$)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- Colonne gauche : formulaire -->
+    <aside class="barre-laterale">
+      <section id="section-formulaire" class="section-formulaire">
+        <h2 id="form-titre">Nouvelle transaction</h2>
+        <form id="form-transaction" novalidate>
+
+          <div class="champ-groupe">
+            <label for="champ-montant" id="label-montant">Montant</label>
+            <input type="number" id="champ-montant" name="montant"
+                   min="0.01" step="0.01" placeholder="0,00" required />
+          </div>
+
+          <div class="champ-groupe">
+            <label>Type</label>
+            <div class="radio-groupe">
+              <label class="radio-label">
+                <input type="radio" name="type" value="depense" checked />
+                Dépense
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="type" value="revenu" />
+                Revenu
+              </label>
+            </div>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="champ-categorie">Catégorie</label>
+            <select id="champ-categorie" name="categorie" required>
+              <option value="alimentation">Alimentation</option>
+              <option value="logement">Logement</option>
+              <option value="transport">Transport</option>
+              <option value="loisirs">Loisirs</option>
+              <option value="sante">Santé</option>
+              <option value="autres">Autres</option>
+            </select>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="champ-date">Date</label>
+            <input type="date" id="champ-date" name="date" required />
+          </div>
+
+          <div class="champ-groupe">
+            <label for="champ-description">Description</label>
+            <input type="text" id="champ-description" name="description"
+                   placeholder="Ex : courses du samedi" maxlength="100" />
+          </div>
+
+          <p id="form-erreur" class="form-erreur vide-message--cache"></p>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn-primaire">Ajouter</button>
+            <button type="button" id="btn-annuler" class="btn-secondaire vide-message--cache">Annuler</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+
+    <!-- Colonne droite : résumé + historique -->
+    <div class="contenu-principal">
+
+    <!-- Étape 6 : cartes résumé + graphique -->
+    <section id="resume" class="resume">
+      <div class="carte carte--solde">
+        <span class="carte__label">Solde actuel</span>
+        <span class="carte__montant" id="valeur-solde">0,00 €</span>
+      </div>
+      <div class="carte carte--revenu">
+        <span class="carte__label">Total revenus</span>
+        <span class="carte__montant" id="valeur-revenus">0,00 €</span>
+      </div>
+      <div class="carte carte--depense">
+        <span class="carte__label">Total dépenses</span>
+        <span class="carte__montant" id="valeur-depenses">0,00 €</span>
+      </div>
+
+      <!-- Étape 8 : graphique camembert -->
+      <div class="graphique-wrapper">
+        <h2 class="graphique-wrapper__titre">Répartition des dépenses</h2>
+        <canvas id="graphique" width="260" height="260"></canvas>
+        <div id="graphique-legende" class="legende"></div>
+        <p id="graphique-vide" class="vide-message vide-message--cache">Aucune dépense à afficher</p>
+      </div>
+    </section>
+
+    <!-- Étape 5 & 7 : historique filtrable -->
+    <section id="historique" class="historique">
+      <h2>Historique</h2>
+
+      <div class="filtres">
+        <div class="champ-groupe">
+          <label for="filtre-type">Type</label>
+          <select id="filtre-type">
+            <option value="tous">Tous</option>
+            <option value="revenu">Revenus</option>
+            <option value="depense">Dépenses</option>
+          </select>
+        </div>
+        <div class="champ-groupe">
+          <label for="filtre-categorie">Catégorie</label>
+          <select id="filtre-categorie">
+            <option value="toutes">Toutes</option>
+            <option value="alimentation">Alimentation</option>
+            <option value="logement">Logement</option>
+            <option value="transport">Transport</option>
+            <option value="loisirs">Loisirs</option>
+            <option value="sante">Santé</option>
+            <option value="autres">Autres</option>
+          </select>
+        </div>
+        <div class="champ-groupe">
+          <label for="filtre-periode">Période</label>
+          <select id="filtre-periode">
+            <option value="tout">Tout</option>
+            <option value="ce-mois">Ce mois</option>
+            <option value="mois-precedent">Mois précédent</option>
+            <option value="cette-annee">Cette année</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="liste-transactions" class="liste-transactions"></ul>
+      <p id="liste-vide" class="vide-message vide-message--cache">Aucune transaction à afficher</p>
+    </section>
+
+    </div><!-- fin .contenu-principal -->
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
